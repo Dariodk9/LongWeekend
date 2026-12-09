@@ -10,10 +10,20 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/sindresorhus/Defaults",
+      "version": {
+        "up-to-next-major-version": "9.0.9",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "LongWeekend", "target-membership": [ "LongWeekend" ] },
     { "kind": "folder", "path": "LongWeekendTests", "target-membership": [ "LongWeekendTests" ] },
     { "kind": "folder", "path": "LongWeekendUITests", "target-membership": [ "LongWeekendUITests" ] },
+    { "kind": "group", "name": "Frameworks" },
     {
       "kind": "group",
       "name": "Products",
@@ -34,6 +44,17 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "Defaults",
+          "product-name": "Defaults",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Defaults",
+          "product-name": "DefaultsMacros",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
