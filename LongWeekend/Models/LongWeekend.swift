@@ -12,7 +12,7 @@ struct LongWeekend: Codable, Identifiable {
     let endDate: String
     let dayCount: Int
     let needBridgeDay: Bool
-    let bridgeDay: [String]?
+    let bridgeDays: [String]?
     
     var id: String {
         "\(startDate) - \(endDate)"
