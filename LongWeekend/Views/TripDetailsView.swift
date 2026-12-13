@@ -6,10 +6,16 @@
 //
 
 import SwiftUI
+import SwiftData
 import MapKit
 
 struct TripDetailView: View {
     let trip: Trip
+    
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
+
+    @State private var showingDeleteConfirmation = false
 
     @State private var forecast: WeatherForecast?
     @State private var isLoading = false
@@ -75,7 +81,7 @@ struct TripDetailView: View {
                         trip.destination,
                         coordinate: coordinate
                     )
-                    .tint(.teal)
+                    .tint(AppTheme.primary)
                 }
                 .frame(height: 220)
                 .clipShape(
@@ -176,9 +182,39 @@ struct TripDetailView: View {
                     .font(.caption)
                 }
             }
+            
+            Section {
+                Button(role: .destructive) {
+                    showingDeleteConfirmation = true
+                } label: {
+                    Label("Delete Trip", systemImage: "trash")
+                        .frame(maxWidth: .infinity)
+                }
+            }
         }
         .navigationTitle(trip.title)
         .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog(
+            "Delete this trip?",
+            isPresented: $showingDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Delete Trip", role: .destructive) {
+                modelContext.delete(trip)
+
+                do {
+                    try modelContext.save()
+                    dismiss()
+                } catch {
+                    modelContext.rollback()
+                    errorMessage = "Unable to delete trip."
+                }
+            }
+
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This trip will be permanently removed from your plans.")
+        }
         .task {
             await loadWeather()
         }

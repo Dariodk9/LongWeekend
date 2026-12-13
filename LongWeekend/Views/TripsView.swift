@@ -57,6 +57,16 @@ struct TripsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    PageHeader(
+                        title: "Your adventures",
+                        subtitle: "Every great trip starts with a plan.",
+                        icon: "airplane"
+                    )
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
                 Section("Annual Leave") {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("\(remainingLeaveDays)")
@@ -76,7 +86,7 @@ struct TripsView: View {
                             ),
                             total: Double(max(yearlyLeaveDays, 1))
                         )
-                        .tint(.teal)
+                        .tint(AppTheme.primary)
 
                         Text(
                             "\(usedLeaveDays) of \(yearlyLeaveDays) days used"
@@ -173,7 +183,7 @@ struct TripsView: View {
 
             Text("\(trip.leaveDaysUsed) leave days")
                 .font(.caption.bold())
-                .foregroundStyle(.teal)
+                .foregroundStyle(AppTheme.primary)
         }
         .padding(.vertical, 6)
         .swipeActions {

@@ -21,6 +21,16 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    PageHeader(
+                        title: "Make it yours",
+                        subtitle: "Customize your travel planning.",
+                        icon: "gearshape.fill"
+                    )
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
                 Section("Country") {
                     if isLoading {
                         ProgressView("Loading countries...")

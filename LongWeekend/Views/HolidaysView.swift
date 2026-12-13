@@ -36,6 +36,16 @@ struct HolidaysView: View {
         NavigationStack {
             List {
                 Section {
+                    PageHeader(
+                        title: "Your next escape",
+                        subtitle: "Make the most of your days off.",
+                        icon: "sun.horizon.fill"
+                    )
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
+                Section {
                     Picker("Year", selection: $selectedYear) {
                         ForEach(2026...2030, id: \.self) { year in
                             Text(String(year)).tag(year)
@@ -89,7 +99,7 @@ struct HolidaysView: View {
                                     : "\(days) days remaining"
                                 )
                                 .font(.headline)
-                                .foregroundStyle(.teal)
+                                .foregroundStyle(AppTheme.primary)
                             }
                         }
                         .padding(.vertical, 8)

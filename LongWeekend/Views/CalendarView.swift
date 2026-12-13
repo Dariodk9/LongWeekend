@@ -84,6 +84,12 @@ struct CalendarView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    PageHeader(
+                        title: "Plan ahead",
+                        subtitle: "See your holidays and trips together.",
+                        icon: "calendar"
+                    )
+
                     monthHeader
 
                     LazyVGrid(columns: columns, spacing: 8) {
@@ -199,13 +205,13 @@ struct CalendarView: View {
                 HStack(spacing: 3) {
                     if isHoliday {
                         Circle()
-                            .fill(.orange)
+                            .fill(AppTheme.sand)
                             .frame(width: 6, height: 6)
                     }
 
                     if isTrip {
                         Circle()
-                            .fill(.teal)
+                            .fill(AppTheme.primary)
                             .frame(width: 6, height: 6)
                     }
                 }
@@ -218,7 +224,7 @@ struct CalendarView: View {
                 RoundedRectangle(cornerRadius: 10)
                     .fill(
                         isSelected
-                        ? Color.teal.opacity(0.20)
+                        ? AppTheme.sage.opacity(0.20)
                         : Color.clear
                     )
             }
@@ -245,7 +251,7 @@ struct CalendarView: View {
                 Text("Holiday")
             } icon: {
                 Circle()
-                    .fill(.orange)
+                    .fill(AppTheme.sand)
                     .frame(width: 9, height: 9)
             }
 
@@ -253,7 +259,7 @@ struct CalendarView: View {
                 Text("Trip")
             } icon: {
                 Circle()
-                    .fill(.teal)
+                    .fill(AppTheme.primary)
                     .frame(width: 9, height: 9)
             }
         }
@@ -294,7 +300,7 @@ struct CalendarView: View {
                         trip.title,
                         systemImage: "suitcase.fill"
                     )
-                    .foregroundStyle(.teal)
+                    .foregroundStyle(AppTheme.primary)
                 }
             }
         }

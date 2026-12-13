@@ -23,6 +23,16 @@ struct LongWeekendsView: View {
         NavigationStack {
             List {
                 Section {
+                    PageHeader(
+                        title: "More time away",
+                        subtitle: "Discover your next long weekend.",
+                        icon: "mountain.2.fill"
+                    )
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
+                Section {
                     Picker("Year", selection: $selectedYear) {
                         ForEach(2026...2030, id: \.self) { year in
                             Text(String(year)).tag(year)
@@ -68,7 +78,7 @@ struct LongWeekendsView: View {
                             Spacer()
 
                             Image(systemName: "mountain.2.fill")
-                                .foregroundStyle(.teal)
+                                .foregroundStyle(AppTheme.primary)
                         }
 
                         Text(

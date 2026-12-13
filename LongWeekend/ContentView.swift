@@ -35,6 +35,6 @@ struct ContentView: View {
                     Label("Settings", systemImage: "gearshape")
                 }
         }
-        .tint(Color(red: 0.09, green: 0.35, blue: 0.31))
+        .tint(AppTheme.primary)
     }
 }
