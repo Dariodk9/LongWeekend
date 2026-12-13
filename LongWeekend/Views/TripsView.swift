@@ -99,7 +99,11 @@ struct TripsView: View {
                 if !upcomingTrips.isEmpty {
                     Section("Upcoming Trips") {
                         ForEach(upcomingTrips) { trip in
-                            tripRow(trip)
+                            NavigationLink {
+                                TripDetailView(trip: trip)
+                            } label: {
+                                tripRow(trip)
+                            }
                         }
                     }
                 }
@@ -107,7 +111,11 @@ struct TripsView: View {
                 if !pastTrips.isEmpty {
                     Section("Past Trips") {
                         ForEach(pastTrips) { trip in
-                            tripRow(trip)
+                            NavigationLink {
+                                TripDetailView(trip: trip)
+                            } label: {
+                                tripRow(trip)
+                            }
                         }
                     }
                 }
